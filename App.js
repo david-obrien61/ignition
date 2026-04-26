@@ -18,6 +18,7 @@ import PartsList from './modules/PartsList';
 import IgnitionAdmin from './modules/IgnitionAdmin';
 import IgnitionVoice from './modules/IgnitionVoice';
 import CustomerEstimate from './modules/CustomerEstimate';
+import EnrollmentCatch from './EnrollmentCatch';
 
 const { width } = Dimensions.get('window');
 const TILE_SIZE = (width / 4) - 15;
@@ -36,7 +37,7 @@ function MainContent() {
   const [selectedJob, setSelectedJob] = useState(null);
   
   const { registry, jobs, isLocked, addJob, updateJob, toggleModule, triggerGlobalLockout, unlockSystem } = useDataBridge();
-  const { activeProfile, authenticate, logout, updatePrefs } = useIgnitionCipher();
+  const { activeProfile, authenticate, logout, updatePrefs, signWaiver } = useIgnitionCipher();
 
   const getIcon = (id, color) => {
     const p = { color, size: 28, strokeWidth: 2 };
@@ -164,6 +165,10 @@ function MainContent() {
         <View style={styles.loginCenter}>
           <Text style={styles.cipherLabel}>IGNITION OS // SECURE TERMINAL</Text>
           <TechKeypad onUnlock={authenticate} />
+        </View>
+      ) : !activeProfile.hasSignedWaiver ? (
+        <View style={{flex: 1}}>
+          <EnrollmentCatch profile={activeProfile} onComplete={signWaiver} />
         </View>
       ) : (
         <View style={{flex: 1}}>

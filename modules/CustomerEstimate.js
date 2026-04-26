@@ -9,8 +9,8 @@ export default function CustomerEstimate({ selectedJob }) {
 
   const parts = selectedJob?.suggestedParts || [];
   
-  // Mock pricing logic for the demo (averaging $85 a part)
-  const partsTotal = parts.reduce((acc, part) => acc + (part.qty * 85), 0);
+  // Use dynamic price from API if available, fallback to mock $85
+  const partsTotal = parts.reduce((acc, part) => acc + (part.qty * (part.price || 85)), 0);
   const laborTotal = 180.00;
   const totalDue = partsTotal + laborTotal;
 
@@ -27,7 +27,7 @@ export default function CustomerEstimate({ selectedJob }) {
         {parts.map((p, i) => (
           <View key={i} style={styles.row}>
             <Text style={styles.item}>{p.qty}x {p.name}</Text>
-            <Text style={styles.price}>${(p.qty * 85).toFixed(2)}</Text>
+            <Text style={styles.price}>${(p.qty * (p.price || 85)).toFixed(2)}</Text>
           </View>
         ))}
         <View style={styles.row}><Text style={styles.item}>Labor / Bay Time (1.5h)</Text><Text style={styles.price}>${laborTotal.toFixed(2)}</Text></View>

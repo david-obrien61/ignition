@@ -25,17 +25,16 @@ export default function IgnitionVoice({ selectedJob, onApprove }) {
       
       setIsParsing(true);
 
-      // --- REAL API INTEGRATION PLACEHOLDER ---
-      // To use the actual recorded file, you would upload the 'uri' to your backend or directly to an AI service (like OpenAI Whisper).
-      /*
       try {
         const formData = new FormData();
         formData.append('file', { uri, type: 'audio/m4a', name: 'diagnostic.m4a' });
 
-        const response = await fetch('YOUR_BACKEND_AI_ENDPOINT/transcribe', {
+        // Connect to your local Python API! 
+        // Note: Change 'localhost' to your computer's local network IP (e.g., 192.168.1.x) if testing on a physical iPhone/Android.
+        // If using an Android Emulator, use '10.0.2.2'.
+        const response = await fetch('http://192.168.1.14:8000/transcribe', {
           method: 'POST',
           body: formData,
-          headers: { 'Content-Type': 'multipart/form-data' },
         });
         
         const data = await response.json();
@@ -47,22 +46,6 @@ export default function IgnitionVoice({ selectedJob, onApprove }) {
         setIsParsing(false);
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       }
-      */
-
-      // --- CURRENT MOCK SIMULATION ---
-      setTimeout(() => {
-        setTranscription("Diagnostics complete. The vehicle needs new front rotors, a brake pad set, and inner and outer tie rods. Also noticed the upper and lower ball joints are completely worn out. Advise replacing those and using brake lube.");
-        setSuggestedParts([
-          { id: '1', name: 'Front Rotors', qty: 2, source: 'Transcribed' },
-          { id: '2', name: 'Brake Pad Set', qty: 1, source: 'Transcribed' },
-          { id: '3', name: 'Inner Tie Rods', qty: 2, source: 'Transcribed' },
-          { id: '4', name: 'Outer Tie Rods', qty: 2, source: 'Transcribed' },
-          { id: '5', name: 'Upper/Lower Ball Joints', qty: 4, source: 'Transcribed' },
-          { id: '6', name: 'Brake Lubricant', qty: 1, source: 'AI Suggestion' }
-        ]);
-        setIsParsing(false);
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      }, 2500);
     } else {
       // Start Recording
       try {
